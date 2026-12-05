@@ -6,6 +6,7 @@ import { GpsService } from './core/gps/index.js';
 
 /**
  * @typedef {import('./core/chart-parser/index.js').ChartPalette} ChartPalette
+ * @typedef {import('./core/chart-parser/index.js').DecodedBsbChart} DecodedBsbChart
  * @typedef {import('./core/geofencing/GeofencingEngine.js').LayerMode} LayerMode
  * @typedef {import('./components/map/ParanoaMap.js').OrientationMode} OrientationMode
  * @typedef {import('./core/gps/GpsService.js').GpsState} GpsState
@@ -21,7 +22,7 @@ function bootstrap() {
   }
 
   const mapContainer = document.createElement('div');
-  mapContainer.className = 'h-full w-full';
+  mapContainer.className = 'paranoa-map-container';
   appRoot.appendChild(mapContainer);
 
   /** @type {ChartPalette} */
@@ -33,6 +34,8 @@ function bootstrap() {
   let followVessel = false;
   let chartLabel = 'Aguardando Carta 2792';
   let chartReady = false;
+  /** @type {DecodedBsbChart | null} */
+  let activeChart = null;
   /** @type {GpsState} */
   let lastGpsState = { status: 'inactive', telemetry: null };
 
@@ -60,6 +63,15 @@ function bootstrap() {
     topBar.setStatus(`${chartLabel} • ${gpsLabels[lastGpsState.status]}`, level);
   };
 
+  /**
+   * @param {DecodedBsbChart} decoded
+   * @param {boolean} fitToChart
+   */
+  const renderChartToMap = async (decoded, fitToChart) => {
+    const imageUrl = await chartParser.renderChartImageUrl(decoded, currentPalette);
+    map.setChartOverlay(imageUrl, decoded.corners, fitToChart);
+  };
+
   const map = new ParanoaMap({
     container: mapContainer,
     onUserInteraction: () => {
@@ -72,11 +84,13 @@ function bootstrap() {
 
   const topBar = new TopBar({
     onImportChartFile: async (file) => {
-      topBar.setStatus(`Lendo ${file.name}...`, 'warn');
+      topBar.setStatus(`Decodificando ${file.name}...`, 'warn');
       try {
-        const metadata = await chartParser.importFile(file);
+        const decoded = await chartParser.importFile(file);
+        activeChart = decoded;
         chartReady = true;
-        chartLabel = `Carta ${metadata.chartNumber} (${metadata.fileName})`;
+        chartLabel = `Carta ${decoded.metadata.chartNumber} (${decoded.metadata.fileName})`;
+        await renderChartToMap(decoded, true);
         updateTopBarStatus();
       } catch (err) {
         chartReady = false;
@@ -91,12 +105,20 @@ function bootstrap() {
     initialPalette: currentPalette,
     initialLayerMode: currentLayerMode,
     initialOrientation: currentOrientation,
-    onCyclePalette: () => {
+    onCyclePalette: async () => {
       const nextIndex = (PALETTE_ORDER.indexOf(currentPalette) + 1) % PALETTE_ORDER.length;
       currentPalette = PALETTE_ORDER[nextIndex] ?? 'DAY';
       document.documentElement.dataset.palette = currentPalette;
       map.setPalette(currentPalette);
       bottomHud.setPalette(currentPalette);
+
+      if (activeChart) {
+        try {
+          await renderChartToMap(activeChart, false);
+        } catch (err) {
+          console.error('Erro ao atualizar paleta da carta:', err);
+        }
+      }
     },
     onCycleLayerMode: () => {
       const nextIndex = (LAYER_ORDER.indexOf(currentLayerMode) + 1) % LAYER_ORDER.length;
@@ -160,13 +182,22 @@ function bootstrap() {
     }
   });
 
-  void chartParser.loadSavedChart().then((saved) => {
-    if (saved) {
+  void chartParser
+    .loadSavedChart()
+    .then(async (saved) => {
+      if (!saved) {
+        return;
+      }
+      activeChart = saved;
       chartReady = true;
-      chartLabel = `Carta ${saved.chartNumber} (${saved.fileName})`;
+      chartLabel = `Carta ${saved.metadata.chartNumber} (${saved.metadata.fileName})`;
+      await renderChartToMap(saved, true);
       updateTopBarStatus();
-    }
-  });
+    })
+    .catch((err) => {
+      console.error('Erro ao recarregar carta salva do IndexedDB:', err);
+      topBar.setStatus('Carta salva inválida — importe novamente (.ZIP/.KAP)', 'error');
+    });
 
   updateTopBarStatus();
 }

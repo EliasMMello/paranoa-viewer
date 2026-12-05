@@ -1,8 +1,10 @@
 import { unzipSync } from 'fflate';
 import { del, get, set } from 'idb-keyval';
+import { decodeBsbKap, renderChartToObjectUrl } from './bsbDecoder.js';
 
 /**
  * @typedef {'DAY' | 'DSK' | 'NGT'} ChartPalette
+ * @typedef {import('./bsbDecoder.js').DecodedBsbChart} DecodedBsbChart
  *
  * @typedef {Object} BsbReferencePoint
  * @property {number} id
@@ -40,13 +42,12 @@ export const PALETTE_LABELS = {
 
 /**
  * Gerenciador BYOC (Bring Your Own Chart) para a Carta 2792.
- * Fase 1: Valida pacotes .zip/.kap localmente com fflate e persiste metadados no IndexedDB.
- * Fase 2: Implementará o parser binário completo do formato raster BSB (.kap).
+ * Descompacta .zip/.kap localmente com fflate, decodifica o raster BSB e persiste no IndexedDB.
  */
 export class ChartParserService {
   /**
    * @param {File} file
-   * @returns {Promise<ParsedChartMetadata>}
+   * @returns {Promise<DecodedBsbChart>}
    */
   async importFile(file) {
     const lowerName = file.name.toLowerCase();
@@ -72,26 +73,41 @@ export class ChartParserService {
       kapBytes = entries[kapEntryName];
     }
 
-    const metadata = this.extractPlaceholderMetadata(kapFileName, kapBytes);
+    const decoded = decodeBsbKap(kapFileName, kapBytes);
 
     /** @type {ChartStorageRecord} */
     const record = {
       id: CHART_STORAGE_KEY,
-      metadata,
+      metadata: decoded.metadata,
+      // Armazenado exclusivamente no IndexedDB local do dispositivo (regra BYOC).
       rawKapBytes: kapBytes,
     };
 
     await set(CHART_STORAGE_KEY, record);
-    return metadata;
+    return decoded;
   }
 
   /**
-   * @returns {Promise<ParsedChartMetadata | null>}
+   * Recarrega e decodifica a carta previamente armazenada no IndexedDB local.
+   * @returns {Promise<DecodedBsbChart | null>}
    */
   async loadSavedChart() {
     /** @type {ChartStorageRecord | undefined} */
     const record = await get(CHART_STORAGE_KEY);
-    return record?.metadata ?? null;
+    if (!record?.rawKapBytes) {
+      return null;
+    }
+
+    return decodeBsbKap(record.metadata.fileName, record.rawKapBytes);
+  }
+
+  /**
+   * @param {DecodedBsbChart} chart
+   * @param {ChartPalette} palette
+   * @returns {Promise<string>}
+   */
+  async renderChartImageUrl(chart, palette) {
+    return renderChartToObjectUrl(chart, palette);
   }
 
   /**
@@ -99,32 +115,5 @@ export class ChartParserService {
    */
   async clearSavedChart() {
     await del(CHART_STORAGE_KEY);
-  }
-
-  /**
-   * @param {string} fileName
-   * @param {Uint8Array} kapBytes
-   * @returns {ParsedChartMetadata}
-   */
-  extractPlaceholderMetadata(fileName, kapBytes) {
-    const previewLength = Math.min(kapBytes.byteLength, 4096);
-    const headerPreview = new TextDecoder('latin1').decode(
-      kapBytes.subarray(0, previewLength)
-    );
-
-    const chartNumberMatch = /NU=(\d+)/i.exec(headerPreview);
-    const nameMatch = /NA=([^,\r\n]+)/i.exec(headerPreview);
-    const scaleMatch = /SC=(\d+)/i.exec(headerPreview);
-
-    return {
-      chartNumber: chartNumberMatch?.[1] ?? '2792',
-      title: nameMatch?.[1]?.trim() ?? 'Carta 2792 (Aguardando decodificação Fase 2)',
-      fileName,
-      scale: scaleMatch?.[1] ? Number.parseInt(scaleMatch[1], 10) : undefined,
-      datum: 'WGS-84',
-      referencePoints: [],
-      palettes: {},
-      importedAtIso: new Date().toISOString(),
-    };
   }
 }
