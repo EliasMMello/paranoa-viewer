@@ -1,3 +1,4 @@
+import { FeatureBottomSheet } from '../js/ui.js';
 import { BottomHud, DisclaimerModal, TopBar } from './components/hud/index.js';
 import { ParanoaMap } from './components/map/index.js';
 import { ChartParserService, PALETTE_ORDER } from './core/chart-parser/index.js';
@@ -72,8 +73,29 @@ function bootstrap() {
     map.setChartOverlay(imageUrl, decoded.corners, fitToChart);
   };
 
+  const bottomSheet = new FeatureBottomSheet(appRoot);
+
   const map = new ParanoaMap({
     container: mapContainer,
+    initialLayerMode: currentLayerMode,
+    onFeatureSelect: (props) => {
+      bottomSheet.show(props);
+    },
+    onDataLoaded: (datasets) => {
+      if (datasets.zonas) {
+        geofencing.setZones(datasets.zonas);
+      }
+      if (datasets.pontes) {
+        geofencing.setHazards(datasets.pontes);
+      }
+      if (lastGpsState.telemetry) {
+        const evalResult = geofencing.evaluate(
+          lastGpsState.telemetry.lng,
+          lastGpsState.telemetry.lat
+        );
+        bottomHud.updateZoneStatus(evalResult.activeZoneName);
+      }
+    },
     onUserInteraction: () => {
       if (followVessel) {
         followVessel = false;

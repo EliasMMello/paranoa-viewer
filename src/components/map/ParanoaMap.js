@@ -1,10 +1,12 @@
 import maplibregl from 'maplibre-gl';
+import { ParanoaLayersManager } from '../../../js/layers.js';
 
 /**
  * @typedef {'north-up' | 'course-up'} OrientationMode
  * @typedef {import('../../core/chart-parser/index.js').ChartPalette} ChartPalette
  * @typedef {import('../../core/geofencing/GeofencingEngine.js').LayerMode} LayerMode
  * @typedef {import('../../core/gps/GpsService.js').GpsTelemetry} GpsTelemetry
+ * @typedef {import('../../../js/layers.js').FeatureProperties} FeatureProperties
  * @typedef {readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]]} ChartCorners
  */
 
@@ -149,14 +151,22 @@ export class ParanoaMap {
   /** @type {string | null} */
   activeChartObjectUrl = null;
 
+  /** @type {ParanoaLayersManager | null} */
+  layersManager = null;
+
   /**
    * @param {{
    *   container: HTMLElement;
+   *   initialLayerMode?: LayerMode;
    *   onBearingChange?: (bearingDeg: number) => void;
    *   onUserInteraction?: () => void;
+   *   onFeatureSelect?: (props: FeatureProperties) => void;
+   *   onDataLoaded?: (datasets: Record<string, GeoJSON.FeatureCollection>) => void;
+   *   onDataError?: (error: unknown) => void;
    * }} options
    */
   constructor(options) {
+    this.layerMode = options.initialLayerMode ?? 'navigation';
     this.map = new maplibregl.Map({
       container: options.container,
       style: createProvisionalStyle(),
@@ -181,6 +191,18 @@ export class ParanoaMap {
       this.isLoaded = true;
       this.map.resize();
       this.applyPaletteColors(this.palette);
+
+      this.layersManager = new ParanoaLayersManager({
+        map: this.map,
+        initialProfile: this.layerMode,
+        onFeatureSelect: options.onFeatureSelect,
+        onDataLoaded: options.onDataLoaded,
+      });
+
+      void this.layersManager.loadAndMountAll().catch((err) => {
+        console.error('Erro ao carregar camadas GeoJSON:', err);
+        options.onDataError?.(err);
+      });
 
       if (this.pendingChartOverlay) {
         const pending = this.pendingChartOverlay;
@@ -307,7 +329,7 @@ export class ParanoaMap {
   /** @param {LayerMode} mode */
   setLayerMode(mode) {
     this.layerMode = mode;
-    // Fase 3: alternar visibilidade das camadas GeoJSON de Navegação / Passeio / Pesca.
+    this.layersManager?.setProfileMode(mode);
   }
 
   /** @param {GpsTelemetry} telemetry */

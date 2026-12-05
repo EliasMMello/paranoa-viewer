@@ -1,0 +1,119 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pontao-lago-sul",
+        "nome": "Pontão do Lago Sul (Píer e Gastronomia)",
+        "camada": "passeio",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Polo gastronômico com píeres públicos e privados; tráfego intenso e banhistas próximos."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8712,
+          -15.8258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pier-21",
+        "nome": "Complexo Pier 21",
+        "camada": "passeio",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Centro comercial e gastronômico com atracadouros no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8655,
+          -15.8205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "orla-ponte-jk",
+        "nome": "Orla da Ponte JK (Gastronomia e Lazer)",
+        "camada": "passeio",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 2,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Píeres e bares na cabeceira sul da Ponte JK; atenção à Zona I adjacente."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8322,
+          -15.8228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "concha-acustica",
+        "nome": "Concha Acústica de Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 2,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Espaço cultural e orla com Zona I (uso preferencial para banho) ao lado."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8668,
+          -15.7862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "enseada-ermida",
+        "nome": "Enseada da Ermida Dom Bosco (Fundeio)",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Área tradicional de fundeio e lazer; manter distância da faixa de 100m de banhistas (Zona I)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8115,
+          -15.8005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "enseada-garcas",
+        "nome": "Enseada do Parque das Garças (Fundeio)",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
+        "detalhes": "Enseada abrigada no Lago Norte; respeitar a faixa de banho do Parque das Garças."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8565,
+          -15.7635
+        ]
+      }
+    }
+  ]
+}

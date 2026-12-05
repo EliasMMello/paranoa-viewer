@@ -50,6 +50,10 @@ export class GeofencingEngine {
    */
   evaluate(lng, lat) {
     const vesselPoint = point([lng, lat]);
+    const priorityOrder = { proibido: 4, restrito: 3, atencao: 2, info: 1 };
+
+    let bestMatch = null;
+    let bestRank = 0;
 
     if (this.zones) {
       for (const feature of this.zones.features) {
@@ -59,20 +63,32 @@ export class GeofencingEngine {
           booleanPointInPolygon(vesselPoint, feature)
         ) {
           const props = feature.properties ?? {};
-          return {
-            activeZoneName: String(props.nome ?? 'Zona Identificada'),
-            activeZoneCode: props.codigo ? String(props.codigo) : null,
-            speedLimitKnots:
-              typeof props.velocidadeMaxNos === 'number' ? props.velocidadeMaxNos : null,
-            alerts: this.evaluateHazards(vesselPoint),
-            evaluatedAt: Date.now(),
-          };
+          const rank = priorityOrder[String(props.nivel_alerta ?? 'info')] ?? 1;
+          if (!bestMatch || rank > bestRank) {
+            bestMatch = props;
+            bestRank = rank;
+          }
         }
       }
     }
 
+    if (bestMatch) {
+      const speedRaw = bestMatch.vel_max_nos ?? bestMatch.velocidadeMaxNos;
+      return {
+        activeZoneName: String(bestMatch.nome ?? 'Zona Identificada'),
+        activeZoneCode: bestMatch.zona_codigo
+          ? String(bestMatch.zona_codigo)
+          : bestMatch.codigo
+            ? String(bestMatch.codigo)
+            : null,
+        speedLimitKnots: typeof speedRaw === 'number' ? speedRaw : null,
+        alerts: this.evaluateHazards(vesselPoint),
+        evaluatedAt: Date.now(),
+      };
+    }
+
     return {
-      activeZoneName: this.zones ? 'Área Não Classificada' : 'Aguardando Zonas (Fase 3)',
+      activeZoneName: this.zones ? 'Área Não Classificada' : 'Aguardando Zonas',
       activeZoneCode: null,
       speedLimitKnots: null,
       alerts: this.evaluateHazards(vesselPoint),

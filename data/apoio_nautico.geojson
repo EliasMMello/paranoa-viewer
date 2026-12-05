@@ -1,0 +1,214 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "iate-clube-brasilia",
+        "nome": "Iate Clube de Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Marina, garagem náutica e apoio no SCEN Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.861,
+          -15.7862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cota-mil",
+        "nome": "Cota Mil Iate Clube",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Clube náutico com píer e rampas no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8588,
+          -15.8145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "clube-naval",
+        "nome": "Clube Naval de Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Clube náutico e marina no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8615,
+          -15.8172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "clube-congresso",
+        "nome": "Clube do Congresso",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Apoio náutico e rampa na margem do Lago Norte (SHIN)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8485,
+          -15.7528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "clube-engenharia",
+        "nome": "Clube de Engenharia de Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Acesso náutico no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8548,
+          -15.8112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "aabb-brasilia",
+        "nome": "AABB Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Apoio náutico e área de embarque no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8532,
+          -15.8085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "asbac",
+        "nome": "ASBAC Brasília",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Píer e acesso náutico no SCES Trecho 2."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8515,
+          -15.8065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "minas-brasilia",
+        "nome": "Minas Brasília Tênis Clube",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Clube com acesso à orla norte (SCEN Trecho 3)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8585,
+          -15.7832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "posto-flutuante",
+        "nome": "Posto Flutuante de Abastecimento",
+        "camada": "passeio",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Aproximação a baixa velocidade (< 3 nós); proibido fumar ou manter motor ligado durante o abastecimento."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8602,
+          -15.7875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rampa-publica-jk",
+        "nome": "Rampa Pública de Acesso — Orla Ponte JK",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Acesso público para embarcações leves e caiaques próximo à Ponte JK."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8308,
+          -15.8218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rampa-publica-concha",
+        "nome": "Rampa Pública de Acesso — Concha Acústica",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Acesso público para náutica não motorizada junto ao Parque da Concha Acústica."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8672,
+          -15.7858
+        ]
+      }
+    }
+  ]
+}

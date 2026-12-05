@@ -68,6 +68,6 @@ Depois acesse `http://localhost:8080`.
 
 ## Roadmap
 
-- **Fase 1 (Atual):** Estrutura enxuta sem `node_modules`, importação de bibliotecas via CDN, shell de interface `100dvh` pronto para GitHub Pages, MapLibre centrado no Lago Paranoá, HUD náutico com alto contraste, serviços de GPS/Geofencing/Parser e modal de disclaimer.
-- **Fase 2:** Parser binário `.KAP` (BSB) em navegador via `fflate` + renderização georreferenciada e paletas (`DAY`, `DSK`, `NGT`) no IndexedDB.
-- **Fase 3:** Camadas GeoJSON WGS-84 do Decreto Distrital nº 39.555/2018, pontes/perigos, pontos de apoio náutico, alertas de geofencing em tempo real e empacotamento offline (Service Worker).
+- **Fase 1 (Concluída):** Estrutura enxuta sem `node_modules`, importação de bibliotecas via CDN, shell de interface `100dvh` pronto para GitHub Pages, MapLibre centrado no Lago Paranoá, decodificador binário `.KAP` (BSB) no navegador e HUD náutico com paletas `DAY`/`DSK`/`NGT`.
+- **Fase 2 (Atual):** Pipeline Python (`scripts/build_geojson.py`) gerando os 5 arquivos `.geojson` em WGS-84 na pasta `data/`, motor de camadas e clusterização em `js/layers.js`, Modos de Perfil (*Navegação*, *Passeio*, *Pesca*) e cartão de inspeção Bottom Sheet em `js/ui.js`.
+- **Fase 3:** Empacotamento PWA offline-first completo (Service Worker) e alertas sonoros/visuais avançados de geofencing.

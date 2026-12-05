@@ -1,0 +1,389 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-jk-eixo",
+        "nome": "Ponte Juscelino Kubitschek (Ponte JK)",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade ao cruzar os arcos. Manter atenção ao tráfego em sentido oposto e aos pilares.",
+        "detalhes": "Vão navegável central sob os três arcos metálicos (calado aéreo estimado ~16m no arco central em cota normal 1000m)."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.8342,
+            -15.8223
+          ],
+          [
+            -47.8246,
+            -15.8239
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-jk-ponto",
+        "nome": "Vão Navegável — Ponte JK",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 5,
+        "regras": "Priorizar passagem pelo vão central sinalizado; proibida atracação nos pilares.",
+        "detalhes": "Calado aéreo confortável no arco central; atenção a rajadas de vento e esteiras cruzadas nos fins de semana."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8294,
+          -15.8231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-honestino-eixo",
+        "nome": "Ponte Honestino Guimarães (Antiga Costa e Silva)",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 5,
+        "regras": "Manter velocidade de segurança ao cruzar sob o tabuleiro; atenção a embarcações de remo.",
+        "detalhes": "Vão navegável principal com calado aéreo aproximado de 12m em cota operacional normal."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.8615,
+            -15.8202
+          ],
+          [
+            -47.8537,
+            -15.8224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-honestino-ponto",
+        "nome": "Vão Navegável — Ponte Honestino Guimarães",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 5,
+        "regras": "Atenção ao canal de passagem entre pilares e intenso fluxo do SCES / Pontão.",
+        "detalhes": "Trecho com raias de remo/canoagem nas proximidades. Proibido fundeio sob a ponte."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8576,
+          -15.8213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-garcas-eixo",
+        "nome": "Ponte das Garças",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Calado aéreo reduzido. Proibida motonáutica a montante (Zona VIII — Riacho Fundo).",
+        "detalhes": "Ponte baixa na extremidade sul do Lago Paranoá; limite de navegação motorizada em direção à embocadura do Riacho Fundo."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.8902,
+            -15.8394
+          ],
+          [
+            -47.8854,
+            -15.8414
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-garcas-ponto",
+        "nome": "Alerta de Calado — Ponte das Garças",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Verificar altura da embarcação/mastro antes de aproximar. Restrição ambiental a oeste.",
+        "detalhes": "Calado aéreo baixo (~4m em cota normal) e proximidade da Zona VIII (Rib. Riacho Fundo)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8878,
+          -15.8404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-bragueto-eixo",
+        "nome": "Ponte do Bragueto",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Calado aéreo muito reduzido; área rasa com restrição ambiental (Zona VIII) no braço do Torto.",
+        "detalhes": "Ponte baixa no extremo norte; navegação restrita a embarcações de pequeno calado sem mastro."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.8848,
+            -15.7356
+          ],
+          [
+            -47.8816,
+            -15.738
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ponte-bragueto-ponto",
+        "nome": "Alerta de Calado — Ponte do Bragueto",
+        "camada": "navegacao",
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
+        "regras": "Passagem restrita a embarcações baixas; atenção a bancos de areia e assoreamento.",
+        "detalhes": "Localizada na confluência com o Ribeirão do Torto (Zona VIII)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8832,
+          -15.7368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ilha-paranoa-perigo",
+        "nome": "Ilha do Paranoá (Ilha dos Clubes) — Baixios e Pedras",
+        "camada": "navegacao",
+        "nivel_alerta": "restrito",
+        "vel_max_nos": 5,
+        "regras": "Manter resguardo mínimo de segurança ao contornar a ilha; risco de encalhe em afloramentos rochosos.",
+        "detalhes": "A Carta 2792 indica baixios rasos e pedras submersas no entorno da Ilha do Paranoá, agravados em períodos de seca."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8335,
+          -15.792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ilha-paranoa-halo",
+        "nome": "Zona de Baixios — Entorno da Ilha do Paranoá",
+        "camada": "navegacao",
+        "nivel_alerta": "restrito",
+        "vel_max_nos": 5,
+        "regras": "Navegação cautelosa obrigatória; evitar corte rente à margem da ilha.",
+        "detalhes": "Contorno aproximado dos baixios ao redor da Ilha do Paranoá."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -47.83182,
+              -15.792
+            ],
+            [
+              -47.8318523,
+              -15.7916827
+            ],
+            [
+              -47.8319479,
+              -15.7913775
+            ],
+            [
+              -47.8321032,
+              -15.7910963
+            ],
+            [
+              -47.8323121,
+              -15.7908498
+            ],
+            [
+              -47.8325667,
+              -15.7906475
+            ],
+            [
+              -47.8328571,
+              -15.7904972
+            ],
+            [
+              -47.8331723,
+              -15.7904046
+            ],
+            [
+              -47.8335,
+              -15.7903733
+            ],
+            [
+              -47.8338277,
+              -15.7904046
+            ],
+            [
+              -47.8341429,
+              -15.7904972
+            ],
+            [
+              -47.8344333,
+              -15.7906475
+            ],
+            [
+              -47.8346879,
+              -15.7908498
+            ],
+            [
+              -47.8348968,
+              -15.7910963
+            ],
+            [
+              -47.8350521,
+              -15.7913775
+            ],
+            [
+              -47.8351477,
+              -15.7916827
+            ],
+            [
+              -47.83518,
+              -15.792
+            ],
+            [
+              -47.8351477,
+              -15.7923173
+            ],
+            [
+              -47.8350521,
+              -15.7926225
+            ],
+            [
+              -47.8348968,
+              -15.7929037
+            ],
+            [
+              -47.8346879,
+              -15.7931502
+            ],
+            [
+              -47.8344333,
+              -15.7933525
+            ],
+            [
+              -47.8341429,
+              -15.7935028
+            ],
+            [
+              -47.8338277,
+              -15.7935954
+            ],
+            [
+              -47.8335,
+              -15.7936267
+            ],
+            [
+              -47.8331723,
+              -15.7935954
+            ],
+            [
+              -47.8328571,
+              -15.7935028
+            ],
+            [
+              -47.8325667,
+              -15.7933525
+            ],
+            [
+              -47.8323121,
+              -15.7931502
+            ],
+            [
+              -47.8321032,
+              -15.7929037
+            ],
+            [
+              -47.8319479,
+              -15.7926225
+            ],
+            [
+              -47.8318523,
+              -15.7923173
+            ],
+            [
+              -47.83182,
+              -15.792
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "capitania-fluvial-brasilia",
+        "nome": "Capitania Fluvial de Brasília (Marinha do Brasil)",
+        "camada": "navegacao",
+        "nivel_alerta": "info",
+        "vel_max_nos": null,
+        "regras": "Autoridade Marítima local • Canal 16 VHF (emergência) e fiscalização náutica.",
+        "detalhes": "SCEN Trecho 2 — Atendimento de segurança da navegação, inspeção naval e emergências no Lago Paranoá."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8618,
+          -15.7892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cbmdf-busca-salvamento",
+        "nome": "CBMDF — Busca e Salvamento Náutico (193)",
+        "camada": "navegacao",
+        "nivel_alerta": "info",
+        "vel_max_nos": null,
+        "regras": "Emergência imediata: ligue 193 (Corpo de Bombeiros Militar do DF).",
+        "detalhes": "Grupamento de Busca e Salvamento (GBS/CBMDF) às margens do Lago Paranoá para socorro e resgate aquático."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8635,
+          -15.7908
+        ]
+      }
+    }
+  ]
+}
