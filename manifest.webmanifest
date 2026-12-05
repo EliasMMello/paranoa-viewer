@@ -1,0 +1,10 @@
+{
+  "name": "Paranoá Viewer",
+  "short_name": "Paranoá Plotter",
+  "description": "Plotter náutico Web para navegação recreativa no Lago Paranoá.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1320"
+}

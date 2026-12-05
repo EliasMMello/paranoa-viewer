@@ -1,0 +1,16 @@
+# Arquivos da Carta Náutica 2792 (BYOC - Nunca versionar!)
+*.kap
+*.KAP
+*.bsb
+*.BSB
+*.mbtiles
+*.pmtiles
+
+# Pastas locais caso algum editor crie temporários
+node_modules/
+dist/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log

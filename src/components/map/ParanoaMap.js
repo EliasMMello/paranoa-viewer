@@ -1,0 +1,302 @@
+import maplibregl from 'maplibre-gl';
+
+/**
+ * @typedef {'north-up' | 'course-up'} OrientationMode
+ * @typedef {import('../../core/chart-parser/index.js').ChartPalette} ChartPalette
+ * @typedef {import('../../core/geofencing/GeofencingEngine.js').LayerMode} LayerMode
+ * @typedef {import('../../core/gps/GpsService.js').GpsTelemetry} GpsTelemetry
+ */
+
+export const PARANOA_DEFAULT_CENTER = /** @type {const} */ ([-47.835, -15.815]);
+export const PARANOA_DEFAULT_ZOOM = 12;
+
+function buildParanoaGraticule() {
+  const features = [];
+  const minLng = -47.92;
+  const maxLng = -47.74;
+  const minLat = -15.89;
+  const maxLat = -15.74;
+  const step = 0.01;
+
+  for (let lng = minLng; lng <= maxLng + 0.0001; lng += step) {
+    const roundedLng = Number(lng.toFixed(4));
+    features.push({
+      type: 'Feature',
+      properties: { kind: 'meridian' },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [roundedLng, minLat],
+          [roundedLng, maxLat],
+        ],
+      },
+    });
+  }
+
+  for (let lat = minLat; lat <= maxLat + 0.0001; lat += step) {
+    const roundedLat = Number(lat.toFixed(4));
+    features.push({
+      type: 'Feature',
+      properties: { kind: 'parallel' },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [minLng, roundedLat],
+          [maxLng, roundedLat],
+        ],
+      },
+    });
+  }
+
+  return {
+    type: 'FeatureCollection',
+    features,
+  };
+}
+
+function createProvisionalStyle() {
+  return {
+    version: 8,
+    name: 'paranoa-provisional-dark',
+    sources: {
+      'paranoa-graticule': {
+        type: 'geojson',
+        data: buildParanoaGraticule(),
+      },
+      'vessel-position': {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [],
+        },
+      },
+    },
+    layers: [
+      {
+        id: 'background-base',
+        type: 'background',
+        paint: {
+          'background-color': '#0b1524',
+        },
+      },
+      {
+        id: 'graticule-lines',
+        type: 'line',
+        source: 'paranoa-graticule',
+        paint: {
+          'line-color': '#1e3a5f',
+          'line-width': 1,
+          'line-opacity': 0.55,
+          'line-dasharray': [3, 3],
+        },
+      },
+      {
+        id: 'vessel-accuracy-halo',
+        type: 'circle',
+        source: 'vessel-position',
+        paint: {
+          'circle-radius': 18,
+          'circle-color': '#38bdf8',
+          'circle-opacity': 0.22,
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': '#38bdf8',
+          'circle-stroke-opacity': 0.65,
+        },
+      },
+      {
+        id: 'vessel-marker-core',
+        type: 'circle',
+        source: 'vessel-position',
+        paint: {
+          'circle-radius': 7,
+          'circle-color': '#facc15',
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#020617',
+        },
+      },
+    ],
+  };
+}
+
+export class ParanoaMap {
+  /** @type {maplibregl.Map} */
+  map;
+
+  /** @type {OrientationMode} */
+  orientationMode = 'north-up';
+
+  /** @type {LayerMode} */
+  layerMode = 'navigation';
+
+  /** @type {ChartPalette} */
+  palette = 'DAY';
+
+  isLoaded = false;
+
+  /** @type {GpsTelemetry | null} */
+  pendingTelemetry = null;
+
+  /**
+   * @param {{
+   *   container: HTMLElement;
+   *   onBearingChange?: (bearingDeg: number) => void;
+   *   onUserInteraction?: () => void;
+   * }} options
+   */
+  constructor(options) {
+    this.map = new maplibregl.Map({
+      container: options.container,
+      style: createProvisionalStyle(),
+      center: [PARANOA_DEFAULT_CENTER[0], PARANOA_DEFAULT_CENTER[1]],
+      zoom: PARANOA_DEFAULT_ZOOM,
+      bearing: 0,
+      pitch: 0,
+      pitchWithRotate: false,
+      dragRotate: true,
+      touchZoomRotate: true,
+      attributionControl: false,
+    });
+
+    this.map.on('load', () => {
+      this.isLoaded = true;
+      this.applyPaletteColors(this.palette);
+      if (this.pendingTelemetry) {
+        this.updateVesselPosition(this.pendingTelemetry);
+      }
+    });
+
+    this.map.on('rotate', () => {
+      options.onBearingChange?.(this.map.getBearing());
+    });
+
+    this.map.on('dragstart', () => {
+      options.onUserInteraction?.();
+    });
+  }
+
+  /** @param {ChartPalette} palette */
+  setPalette(palette) {
+    this.palette = palette;
+    if (this.isLoaded) {
+      this.applyPaletteColors(palette);
+    }
+  }
+
+  /**
+   * @param {OrientationMode} mode
+   * @param {number | null | undefined} cogDeg
+   */
+  setOrientationMode(mode, cogDeg) {
+    this.orientationMode = mode;
+    if (mode === 'north-up') {
+      this.map.easeTo({ bearing: 0, duration: 280 });
+      return;
+    }
+
+    if (typeof cogDeg === 'number' && Number.isFinite(cogDeg)) {
+      this.map.easeTo({ bearing: cogDeg, duration: 280 });
+    }
+  }
+
+  /** @param {LayerMode} mode */
+  setLayerMode(mode) {
+    this.layerMode = mode;
+    // Fase 3: alternar visibilidade das camadas GeoJSON de Navegação / Passeio / Pesca.
+  }
+
+  /** @param {GpsTelemetry} telemetry */
+  updateVesselPosition(telemetry) {
+    this.pendingTelemetry = telemetry;
+    if (!this.isLoaded) {
+      return;
+    }
+
+    const source = this.map.getSource('vessel-position');
+    if (source && typeof source.setData === 'function') {
+      source.setData({
+        type: 'FeatureCollection',
+        features: [
+          {
+            type: 'Feature',
+            properties: {
+              cogDeg: telemetry.cogDeg ?? 0,
+              speedKnots: telemetry.speedKnots ?? 0,
+            },
+            geometry: {
+              type: 'Point',
+              coordinates: [telemetry.lng, telemetry.lat],
+            },
+          },
+        ],
+      });
+    }
+
+    if (this.orientationMode === 'course-up' && telemetry.cogDeg !== null) {
+      this.map.easeTo({
+        bearing: telemetry.cogDeg,
+        duration: 250,
+      });
+    }
+  }
+
+  /**
+   * @param {number} lng
+   * @param {number} lat
+   * @param {number=} zoom
+   */
+  centerOn(lng, lat, zoom) {
+    this.map.easeTo({
+      center: [lng, lat],
+      zoom: zoom ?? Math.max(this.map.getZoom(), 14),
+      duration: 350,
+    });
+  }
+
+  resetToParanoaCenter() {
+    this.map.easeTo({
+      center: [PARANOA_DEFAULT_CENTER[0], PARANOA_DEFAULT_CENTER[1]],
+      zoom: PARANOA_DEFAULT_ZOOM,
+      bearing: 0,
+      duration: 350,
+    });
+  }
+
+  destroy() {
+    this.map.remove();
+  }
+
+  /** @param {ChartPalette} palette */
+  applyPaletteColors(palette) {
+    if (!this.map.getLayer('background-base')) {
+      return;
+    }
+
+    const themeMap = {
+      DAY: {
+        bg: '#0f1d30',
+        grid: '#274c77',
+        vesselCore: '#facc15',
+        vesselHalo: '#38bdf8',
+      },
+      DSK: {
+        bg: '#09111e',
+        grid: '#1d3557',
+        vesselCore: '#fbbf24',
+        vesselHalo: '#0ea5e9',
+      },
+      NGT: {
+        bg: '#080202',
+        grid: '#450a0a',
+        vesselCore: '#ef4444',
+        vesselHalo: '#991b1b',
+      },
+    };
+
+    const colors = themeMap[palette];
+    this.map.setPaintProperty('background-base', 'background-color', colors.bg);
+    this.map.setPaintProperty('graticule-lines', 'line-color', colors.grid);
+    this.map.setPaintProperty('vessel-marker-core', 'circle-color', colors.vesselCore);
+    this.map.setPaintProperty('vessel-accuracy-halo', 'circle-color', colors.vesselHalo);
+    this.map.setPaintProperty('vessel-accuracy-halo', 'circle-stroke-color', colors.vesselHalo);
+  }
+}
