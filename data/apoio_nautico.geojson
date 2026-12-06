@@ -15,8 +15,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.861,
-          -15.7862
+          -47.8579859,
+          -15.776924
         ]
       }
     },
@@ -34,8 +34,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8588,
-          -15.8145
+          -47.866743,
+          -15.8204316
         ]
       }
     },
@@ -53,8 +53,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8615,
-          -15.8172
+          -47.8559057,
+          -15.8189352
         ]
       }
     },
@@ -72,8 +72,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8485,
-          -15.7528
+          -47.8353444,
+          -15.767225
         ]
       }
     },
@@ -84,15 +84,14 @@
         "nome": "Clube de Engenharia de Brasília",
         "camada": "passeio",
         "nivel_alerta": "info",
-        "vel_max_nos": 5,
         "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
         "detalhes": "Acesso náutico no SCES Trecho 2."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8548,
-          -15.8112
+          -47.8771354,
+          -15.8201013
         ]
       }
     },
@@ -110,8 +109,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8532,
-          -15.8085
+          -47.8578607,
+          -15.8194005
         ]
       }
     },
@@ -129,8 +128,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8515,
-          -15.8065
+          -47.8716432,
+          -15.8192921
         ]
       }
     },
@@ -143,21 +142,40 @@
         "nivel_alerta": "info",
         "vel_max_nos": 5,
         "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
-        "detalhes": "Clube com acesso à orla norte (SCEN Trecho 3)."
+        "detalhes": "Clube com acesso à raia norte (SCEN Trecho 3)."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8585,
-          -15.7832
+          -47.8674725,
+          -15.752437
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "posto-flutuante",
-        "nome": "Posto Flutuante de Abastecimento",
+        "id": "clube-aeronautica",
+        "nome": "Clube da Aeronáutica de Brasilia",
+        "camada": "passeio",
+        "nivel_alerta": "info",
+        "vel_max_nos": 5,
+        "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
+        "detalhes": "Clube com acesso à raia norte (SCEN Trecho 3)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8447086,
+          -15.7870319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "posto-cota",
+        "nome": "Posto do Cota Mil",
         "camada": "passeio",
         "nivel_alerta": "atencao",
         "vel_max_nos": 3,
@@ -167,27 +185,27 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8602,
-          -15.7875
+          -47.8669849,
+          -15.8205758
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "rampa-publica-jk",
-        "nome": "Rampa Pública de Acesso — Orla Ponte JK",
+        "id": "posto-villa",
+        "nome": "Posto da Villa Náutica",
         "camada": "passeio",
-        "nivel_alerta": "info",
-        "vel_max_nos": 5,
+        "nivel_alerta": "atencao",
+        "vel_max_nos": 3,
         "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
-        "detalhes": "Acesso público para embarcações leves e caiaques próximo à Ponte JK."
+        "detalhes": "Aproximação a baixa velocidade (< 3 nós); proibido fumar ou manter motor ligado durante o abastecimento."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8308,
-          -15.8218
+          -47.8465349,
+          -15.8205184
         ]
       }
     },
@@ -205,8 +223,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8672,
-          -15.7858
+          -47.8378417,
+          -15.7858312
         ]
       }
     }

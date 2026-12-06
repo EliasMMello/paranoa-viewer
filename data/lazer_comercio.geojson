@@ -15,8 +15,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8712,
-          -15.8258
+          -47.8723555,
+          -15.8245186
         ]
       }
     },
@@ -34,8 +34,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8655,
-          -15.8205
+          -47.8746077,
+          -15.8187509
         ]
       }
     },
@@ -48,13 +48,13 @@
         "nivel_alerta": "atencao",
         "vel_max_nos": 2,
         "regras": "Aproximação cuidadosa sem marola excessiva; respeitar distância mínima de banhistas e embarcações fundeadas.",
-        "detalhes": "Píeres e bares na cabeceira sul da Ponte JK; atenção à Zona I adjacente."
+        "detalhes": "Píeres e bares na cabeceira norte da Ponte JK; atenção à Zona I adjacente."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8322,
-          -15.8228
+          -47.8331273,
+          -15.8201801
         ]
       }
     },
@@ -72,8 +72,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8668,
-          -15.7862
+          -47.8370922,
+          -15.7865485
         ]
       }
     },
@@ -91,8 +91,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8115,
-          -15.8005
+          -47.8113989,
+          -15.7969622
         ]
       }
     },
@@ -110,8 +110,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8565,
-          -15.7635
+          -47.8329296,
+          -15.7725783
         ]
       }
     }

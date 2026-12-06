@@ -4,57 +4,38 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "pesca-pilares-jk",
-        "nome": "Ponto de Pesca Esportiva — Pilares da Ponte JK",
-        "camada": "pesca",
-        "nivel_alerta": "atencao",
-        "vel_max_nos": 3,
-        "regras": "Permitida pesca esportiva com linha/anzol fora do vão de tráfego principal. Manter luzes de fundeio/posição à noite.",
-        "detalhes": "Estruturas dos pilares concentram tucunarés e tilápias. Atenção ao fluxo intenso de embarcações."
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -47.8292,
-          -15.8225
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "pesca-pilares-honestino",
-        "nome": "Ponto de Pesca Esportiva — Pilares da Ponte Honestino Guimarães",
-        "camada": "pesca",
-        "nivel_alerta": "atencao",
-        "vel_max_nos": 3,
-        "regras": "Não obstruir o canal navegável sob os vãos centrais nem atrapalhar as raias de remo.",
-        "detalhes": "Ponto tradicional de pesca embarcada próximo aos pilares da ponte."
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -47.8574,
-          -15.8208
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "pesca-vila-amaury",
-        "nome": "Estruturas Submersas (Antiga Vila Amaury)",
+        "id": "pesca-deck-sul",
+        "nome": "Deck Sul",
         "camada": "pesca",
         "nivel_alerta": "info",
         "vel_max_nos": null,
-        "regras": "Pesca esportiva permitida na Zona III. Recomenda-se prática de pesque-e-solte.",
-        "detalhes": "Vestígios submersos históricos da construção de Brasília que formam abrigos naturais de peixes."
+        "regras": "Pesca esportiva permitida, pesque-e-solte.",
+        "detalhes": "Ponto de pesca tradicional em Brasilia."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.8415,
-          -15.8045
+          -47.9020309,
+          -15.8382184
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pesca-deck-norte",
+        "nome": "Deck Norte",
+        "camada": "pesca",
+        "nivel_alerta": "info",
+        "vel_max_nos": null,
+        "regras": "Pesca esportiva permitida, pesque-e-solte.",
+        "detalhes": "Ponto de pesca tradicional em Brasilia."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.8883767,
+          -15.7325456
         ]
       }
     },
@@ -72,46 +53,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -47.845,
-          -15.812
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "raia-remo-sul",
-        "nome": "Raia de Remo e Canoagem — Trecho Honestino ↔ Concha Acústica",
-        "camada": "pesca",
-        "nivel_alerta": "atencao",
-        "vel_max_nos": 5,
-        "regras": "Prioridade total às embarcações a remo e canoagem; evitar cruzar em alta velocidade ou gerar marola.",
-        "detalhes": "Trajeto clássico de treinos matinais (5h–9h) entre os clubes do SCES e a Concha Acústica."
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -47.862,
-          -15.7985
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "raia-remo-norte",
-        "nome": "Raia de Remo e Canoagem — Trecho Concha ↔ Lago Norte",
-        "camada": "pesca",
-        "nivel_alerta": "atencao",
-        "vel_max_nos": 5,
-        "regras": "Atenção redobrada a canoas havaianas, skiffs e SUP no eixo norte do lago.",
-        "detalhes": "Trecho frequente de travessias esportivas entre o SCEN e o Parque das Garças / Lago Norte."
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -47.855,
-          -15.774
+          -47.8233957,
+          -15.8071644
         ]
       }
     }
