@@ -23,8 +23,7 @@ const PROXIMITY_THRESHOLD_METERS = 150;
 
 /**
  * Motor leve de geofencing para o Decreto Distrital nº 39.555/2018.
- * Fase 1: Pipeline base usando submódulos Turf em WGS-84.
- * Fase 3: Alimentado pelos GeoJSONs finais em public/data/.
+ * Alimentado pelos arquivos GeoJSON locais em data/ (WGS-84).
  */
 export class GeofencingEngine {
   /** @type {GeoJSON.FeatureCollection | null} */
@@ -50,7 +49,13 @@ export class GeofencingEngine {
    */
   evaluate(lng, lat) {
     const vesselPoint = point([lng, lat]);
-    const priorityOrder = { proibido: 4, restrito: 3, atencao: 2, info: 1 };
+    const priorityOrder = {
+      proibido: 5,
+      restrito: 4,
+      atencao: 3,
+      info: 2,
+      navegavel: 1,
+    };
 
     let bestMatch = null;
     let bestRank = 0;

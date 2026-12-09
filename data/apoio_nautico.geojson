@@ -84,6 +84,7 @@
         "nome": "Clube de Engenharia de Brasília",
         "camada": "passeio",
         "nivel_alerta": "info",
+        "vel_max_nos": 5,
         "regras": "Reduzir velocidade para atracação (< 5 nós) e respeitar a faixa marginal de 300m (Zona II).",
         "detalhes": "Acesso náutico no SCES Trecho 2."
       },

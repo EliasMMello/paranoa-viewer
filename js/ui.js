@@ -4,6 +4,14 @@
  * @typedef {import('./layers.js').FeatureProperties} FeatureProperties
  */
 
+export const ALERT_PRIORITY = Object.freeze({
+  proibido: 5,
+  restrito: 4,
+  atencao: 3,
+  info: 2,
+  navegavel: 1,
+});
+
 const ALERT_BADGE_CONFIG = {
   proibido: {
     label: 'PROIBIDO',
@@ -25,7 +33,51 @@ const ALERT_BADGE_CONFIG = {
     bg: '#0284c7',
     color: '#ffffff',
   },
+  navegavel: {
+    label: 'NAVEGÁVEL',
+    bg: '#0f766e',
+    color: '#ffffff',
+  },
 };
+
+/**
+ * Seleciona a feição prioritária dentre as interceptadas por toque/clique:
+ * POIs pontuais > Linhas de pontes > Polígonos ordenados por maior restrição
+ * (proibido > restrito > atencao > info > navegavel).
+ *
+ * @template {{ geometry?: { type?: string }, properties?: { nivel_alerta?: unknown } }} T
+ * @param {readonly T[]} features
+ * @returns {T | null}
+ */
+export function selectPriorityFeature(features) {
+  if (!features || features.length === 0) {
+    return null;
+  }
+
+  const geometryRank = (type) => {
+    if (type === 'Point') return 3;
+    if (type === 'LineString') return 2;
+    return 1;
+  };
+
+  let best = features[0];
+  let bestGeom = geometryRank(best.geometry?.type);
+  let bestAlert = ALERT_PRIORITY[String(best.properties?.nivel_alerta ?? '')] ?? 0;
+
+  for (let i = 1; i < features.length; i++) {
+    const candidate = features[i];
+    const geom = geometryRank(candidate.geometry?.type);
+    const alert = ALERT_PRIORITY[String(candidate.properties?.nivel_alerta ?? '')] ?? 0;
+
+    if (geom > bestGeom || (geom === bestGeom && alert > bestAlert)) {
+      best = candidate;
+      bestGeom = geom;
+      bestAlert = alert;
+    }
+  }
+
+  return best;
+}
 
 export class FeatureBottomSheet {
   /** @type {HTMLElement} */
