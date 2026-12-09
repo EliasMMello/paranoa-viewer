@@ -10,7 +10,8 @@ Este documento define as regras arquiteturais, legais e técnicas que **devem** 
 ## 2. Padrão de Coordenadas (GeoJSON)
 - Todos os arquivos `.geojson` em `data/` devem utilizar estritamente o sistema de referência espacial **WGS-84 (`EPSG:4326`)** com ordem de coordenadas **`[longitude, latitude]`** (conforme RFC 7946).
 - É proibido commitar dados em UTM, SIRGAS 2000 ou SICAD (Astro Chuá) sem reprojeção prévia para WGS-84.
-- Todos os arquivos GeoJSON em `data/` devem seguir o schema uniforme de propriedades: `id`, `nome`, `camada`, `nivel_alerta`, `vel_max_nos`, `regras`, `detalhes`.
+- Todos os arquivos GeoJSON em `data/` devem seguir o schema uniforme de propriedades: `id`, `nome`, `camada`, `nivel_alerta`, `vel_max_nos`, `regras`, `detalhes` (e `zona_codigo` nas feições de `zonas_decreto.geojson`).
+- A fonte oficial do zoneamento do Decreto Distrital nº 39.555/2018 é o **snapshot estático em `data/zonas_decreto.geojson`**, extraído do `MapServer` oficial do IBRAM-DF (`onda.ibram.df.gov.br`, camadas `1` a `8`, reprojetado para `EPSG:4326`), **sem dependência de Python** e **sem chamadas online ao servidor ArcGIS em tempo de execução** (operação 100% local/offline).
 
 ## 3. Arquitetura Vanilla HTML5/CSS3/JS + CDN & Deploy Direto no GitHub Pages
 - **Zero bundler / zero `node_modules/`:** O projeto utiliza **HTML5, CSS3 e JavaScript puro (Vanilla ES Modules)** executado diretamente pelo **GitHub Pages**, sem etapa de build Node.js e sem pastas pesadas versionadas.
@@ -24,8 +25,7 @@ Este documento define as regras arquiteturais, legais e técnicas que **devem** 
 - **NÃO** adicione arquivo `LICENSE` open-source (MIT, Apache, GPL, etc.) nem cabeçalhos de licença livre ao repositório.
 
 ## 5. Estrutura Canônica de Diretórios
-- `data/` — Arquivos `.geojson` estáticos em WGS-84 (`zonas_decreto.geojson`, `pontes_perigos.geojson`, `apoio_nautico.geojson`, `lazer_comercio.geojson`, `pesca_esportes.geojson`).
-- `scripts/` — Scripts Python de geração e reprojeção geoespacial (`build_geojson.py`).
+- `data/` — Arquivos `.geojson` estáticos em WGS-84 (`zonas_decreto.geojson` oficial do IBRAM + `pontes_perigos.geojson`, `apoio_nautico.geojson`, `lazer_comercio.geojson`, `pesca_esportes.geojson`).
 - `js/` — Motor de camadas MapLibre e clusterização (`layers.js`) e cartão de inspeção Bottom Sheet (`ui.js`).
 - `src/core/chart-parser/` — Decodificador binário BSB `.zip`/`.kap`, gestão de paletas (`DAY`, `DSK`, `NGT`) e persistência local no IndexedDB.
 - `src/core/gps/` — Serviço baseado em `navigator.geolocation.watchPosition` (posição, velocidade em nós e rumo COG).

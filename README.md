@@ -69,5 +69,5 @@ Depois acesse `http://localhost:8080`.
 ## Roadmap
 
 - **Fase 1 (Concluída):** Estrutura enxuta sem `node_modules`, importação de bibliotecas via CDN, shell de interface `100dvh` pronto para GitHub Pages, MapLibre centrado no Lago Paranoá, decodificador binário `.KAP` (BSB) no navegador e HUD náutico com paletas `DAY`/`DSK`/`NGT`.
-- **Fase 2 (Atual):** Pipeline Python (`scripts/build_geojson.py`) gerando os 5 arquivos `.geojson` em WGS-84 na pasta `data/`, motor de camadas e clusterização em `js/layers.js`, Modos de Perfil (*Navegação*, *Passeio*, *Pesca*) e cartão de inspeção Bottom Sheet em `js/ui.js`.
+- **Fase 2 (Atual):** Dados vetoriais oficiais do zoneamento do Decreto DF nº 39.555/2018 extraídos do IBRAM-DF (`data/zonas_decreto.geojson`) e camadas complementares de POIs em WGS-84 na pasta `data/` (100% estático e offline, sem dependência de Python ou chamadas externas em tempo de execução), motor de camadas e clusterização em `js/layers.js`, Modos de Perfil (*Navegação*, *Passeio*, *Pesca*) e cartão de inspeção Bottom Sheet em `js/ui.js`.
 - **Fase 3:** Empacotamento PWA offline-first completo (Service Worker) e alertas sonoros/visuais avançados de geofencing.

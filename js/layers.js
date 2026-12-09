@@ -1,3 +1,5 @@
+import { selectPriorityFeature } from './ui.js';
+
 /**
  * Motor de camadas GeoJSON, clusterização de POIs e Modos de Perfil (Navegação, Passeio, Pesca)
  * para o MapLibre GL JS no Lago Paranoá.
@@ -7,7 +9,7 @@
  * @property {string} id
  * @property {string} nome
  * @property {string} camada
- * @property {'proibido' | 'restrito' | 'atencao' | 'info'} nivel_alerta
+ * @property {'proibido' | 'restrito' | 'atencao' | 'info' | 'navegavel'} nivel_alerta
  * @property {number | null} vel_max_nos
  * @property {string} regras
  * @property {string} detalhes
@@ -31,6 +33,63 @@ const DATA_URLS = {
   pesca: './data/pesca_esportes.geojson',
 };
 
+const ZONAS_TIERS = /** @type {const} */ ([
+  {
+    key: 'navegavel',
+    fillColor: '#38bdf8',
+    fillOpacity: 0,
+    fishingFillOpacity: 0,
+    lineColor: '#38bdf8',
+    lineWidth: 1.2,
+    fishingLineWidth: 1.2,
+    lineOpacity: 0.4,
+    lineDasharray: [2, 3],
+  },
+  {
+    key: 'info',
+    fillColor: '#06b6d4',
+    fillOpacity: 0.08,
+    fishingFillOpacity: 0.05,
+    lineColor: '#0891b2',
+    lineWidth: 1.2,
+    fishingLineWidth: 1.2,
+    lineOpacity: 0.55,
+    lineDasharray: null,
+  },
+  {
+    key: 'restrito',
+    fillColor: '#f59e0b',
+    fillOpacity: 0.25,
+    fishingFillOpacity: 0.38,
+    lineColor: '#d97706',
+    lineWidth: 2,
+    fishingLineWidth: 2.6,
+    lineOpacity: 0.9,
+    lineDasharray: null,
+  },
+  {
+    key: 'atencao',
+    fillColor: '#06b6d4',
+    fillOpacity: 0.3,
+    fishingFillOpacity: 0.14,
+    lineColor: '#0891b2',
+    lineWidth: 2,
+    fishingLineWidth: 1.6,
+    lineOpacity: 0.95,
+    lineDasharray: [3, 2],
+  },
+  {
+    key: 'proibido',
+    fillColor: '#ef4444',
+    fillOpacity: 0.42,
+    fishingFillOpacity: 0.5,
+    lineColor: '#b91c1c',
+    lineWidth: 2.2,
+    fishingLineWidth: 2.8,
+    lineOpacity: 0.95,
+    lineDasharray: null,
+  },
+]);
 const CLUSTER_COLORS = {
   apoio: '#0284c7',
   lazer: '#0d9488',
@@ -150,54 +209,35 @@ export class ParanoaLayersManager {
   }
 
   /**
-   * Destaca visualmente as áreas onde a pesca é proibida quando no Modo Pesca.
+   * Destaca visualmente as áreas onde a pesca é proibida (Zonas IV–VIII) quando no Modo Pesca.
    * @param {boolean} isFishingMode
    */
   applyFishingEmphasis(isFishingMode) {
-    const fillLayerId = 'zonas-decreto-fill';
-    const lineLayerId = 'zonas-decreto-outline';
-    if (!this.map.getLayer(fillLayerId) || !this.map.getLayer(lineLayerId)) {
-      return;
-    }
+    for (const tier of ZONAS_TIERS) {
+      const fillId = `zonas-decreto-${tier.key}-fill`;
+      const outlineId = `zonas-decreto-${tier.key}-outline`;
 
-    if (isFishingMode) {
-      this.map.setPaintProperty(fillLayerId, 'fill-opacity', [
-        'case',
-        ['==', ['get', 'zona_codigo'], 'ZONA_III'],
-        0,
-        ['==', ['get', 'pesca_proibida'], true],
-        0.48,
-        0.12,
-      ]);
-      this.map.setPaintProperty(lineLayerId, 'line-width', [
-        'case',
-        ['==', ['get', 'pesca_proibida'], true],
-        2.8,
-        1.2,
-      ]);
-      return;
+      if (this.map.getLayer(fillId)) {
+        this.map.setPaintProperty(
+          fillId,
+          'fill-opacity',
+          isFishingMode ? tier.fishingFillOpacity : tier.fillOpacity
+        );
+      }
+      if (this.map.getLayer(outlineId)) {
+        this.map.setPaintProperty(
+          outlineId,
+          'line-width',
+          isFishingMode ? tier.fishingLineWidth : tier.lineWidth
+        );
+      }
     }
-
-    this.map.setPaintProperty(fillLayerId, 'fill-opacity', [
-      'case',
-      ['==', ['get', 'zona_codigo'], 'ZONA_III'],
-      0,
-      [
-        'match',
-        ['get', 'nivel_alerta'],
-        'proibido',
-        0.35,
-        'restrito',
-        0.25,
-        'atencao',
-        0.22,
-        0.08,
-      ],
-    ]);
-    this.map.setPaintProperty(lineLayerId, 'line-width', 2);
   }
 
   /**
+   * Monta as camadas do Decreto 39.555/2018 em ordem estrita de empilhamento (z-index):
+   * navegavel (base) -> info -> restrito -> atencao -> proibido (topo).
+   *
    * @param {GeoJSON.FeatureCollection} data
    * @param {string | undefined} beforeId
    */
@@ -207,101 +247,49 @@ export class ParanoaLayersManager {
       data,
     });
 
-    const fillId = 'zonas-decreto-fill';
-    const outlineId = 'zonas-decreto-outline';
-    const dashedOutlineId = 'zonas-decreto-dashed';
+    for (const tier of ZONAS_TIERS) {
+      const fillId = `zonas-decreto-${tier.key}-fill`;
+      const outlineId = `zonas-decreto-${tier.key}-outline`;
+      const filter = ['==', ['get', 'nivel_alerta'], tier.key];
 
-    this.map.addLayer(
-      {
-        id: fillId,
-        type: 'fill',
-        source: SOURCE_IDS.zonas,
-        paint: {
-          'fill-color': [
-            'match',
-            ['get', 'nivel_alerta'],
-            'proibido',
-            '#ef4444',
-            'restrito',
-            '#f59e0b',
-            'atencao',
-            '#06b6d4',
-            '#38bdf8',
-          ],
-          'fill-opacity': [
-            'case',
-            ['==', ['get', 'zona_codigo'], 'ZONA_III'],
-            0,
-            [
-              'match',
-              ['get', 'nivel_alerta'],
-              'proibido',
-              0.35,
-              'restrito',
-              0.25,
-              'atencao',
-              0.22,
-              0.08,
-            ],
-          ],
+      this.map.addLayer(
+        {
+          id: fillId,
+          type: 'fill',
+          source: SOURCE_IDS.zonas,
+          filter,
+          paint: {
+            'fill-color': tier.fillColor,
+            'fill-opacity': tier.fillOpacity,
+          },
         },
-      },
-      beforeId
-    );
+        beforeId
+      );
 
-    // Bordas sólidas (proibido, restrito, info)
-    this.map.addLayer(
-      {
-        id: outlineId,
-        type: 'line',
-        source: SOURCE_IDS.zonas,
-        filter: ['!=', ['get', 'nivel_alerta'], 'atencao'],
-        paint: {
-          'line-color': [
-            'match',
-            ['get', 'nivel_alerta'],
-            'proibido',
-            '#dc2626',
-            'restrito',
-            '#d97706',
-            '#0284c7',
-          ],
-          'line-width': [
-            'case',
-            ['==', ['get', 'zona_codigo'], 'ZONA_III'],
-            1,
-            2,
-          ],
-          'line-opacity': [
-            'case',
-            ['==', ['get', 'zona_codigo'], 'ZONA_III'],
-            0.35,
-            0.9,
-          ],
+      /** @type {Record<string, unknown>} */
+      const linePaint = {
+        'line-color': tier.lineColor,
+        'line-width': tier.lineWidth,
+        'line-opacity': tier.lineOpacity,
+      };
+      if (tier.lineDasharray) {
+        linePaint['line-dasharray'] = [...tier.lineDasharray];
+      }
+
+      this.map.addLayer(
+        {
+          id: outlineId,
+          type: 'line',
+          source: SOURCE_IDS.zonas,
+          filter,
+          paint: linePaint,
         },
-      },
-      beforeId
-    );
+        beforeId
+      );
 
-    // Borda tracejada (#0891b2) para nivel_alerta: "atencao"
-    this.map.addLayer(
-      {
-        id: dashedOutlineId,
-        type: 'line',
-        source: SOURCE_IDS.zonas,
-        filter: ['==', ['get', 'nivel_alerta'], 'atencao'],
-        paint: {
-          'line-color': '#0891b2',
-          'line-width': 2,
-          'line-dasharray': [3, 2],
-          'line-opacity': 0.95,
-        },
-      },
-      beforeId
-    );
-
-    this.layerIdsByGroup.zonas.push(fillId, outlineId, dashedOutlineId);
-    this.clickableLayerIds.push(fillId);
+      this.layerIdsByGroup.zonas.push(fillId, outlineId);
+      this.clickableLayerIds.push(fillId);
+    }
   }
 
   /**
@@ -589,12 +577,8 @@ export class ParanoaLayersManager {
         return;
       }
 
-      // Prioriza pontos/linhas e zonas restritivas acima da Zona III genérica
-      const prioritized =
-        hits.find((f) => f.geometry?.type === 'Point') ??
-        hits.find((f) => f.geometry?.type === 'LineString') ??
-        hits.find((f) => f.properties?.zona_codigo !== 'ZONA_III') ??
-        hits[0];
+      // Seleção única priorizada (POIs > Pontes > Zonas por maior restrição)
+      const prioritized = selectPriorityFeature(hits);
 
       if (prioritized?.properties) {
         this.onFeatureSelect(/** @type {FeatureProperties} */ (prioritized.properties));

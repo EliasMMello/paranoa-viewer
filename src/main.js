@@ -147,6 +147,7 @@ function bootstrap() {
       currentLayerMode = LAYER_ORDER[nextIndex] ?? 'navigation';
       map.setLayerMode(currentLayerMode);
       bottomHud.setLayerMode(currentLayerMode);
+      bottomSheet.hide();
     },
     onToggleOrientation: () => {
       currentOrientation =

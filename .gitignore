@@ -6,9 +6,10 @@
 *.mbtiles
 *.pmtiles
 
-# Pastas locais caso algum editor crie temporários
+# Pastas e scripts temporários locais
 node_modules/
 dist/
+*_tmp.mjs
 
 # Sistema e editores
 .DS_Store
